@@ -5,7 +5,7 @@ without code, collect free registrations and manage participants.
 
 ## Demo video
 
-[Watch the 4-minute walkthrough](docs/demo.mp4) (captioned, no audio).
+[Watch the 5-minute walkthrough](docs/demo.mp4) (computer-generated voice with captions).
 
 ## Tech stack and why
 - **React + Vite + React Router:** the builders are state-heavy screens with live preview.
