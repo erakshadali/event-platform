@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: eventhub-addon
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix client --include=dev && npm run build --prefix client && npm install --prefix server --omit=dev
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false # paste the Atlas connection string in the Render dashboard
