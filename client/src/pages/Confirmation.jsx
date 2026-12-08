@@ -9,10 +9,10 @@ export default function Confirmation() {
   const r = data.registration;
 
   return (
-    <div className="card auth">
+    <div className="card auth ticket">
       <h1>You're registered 🎉</h1>
       <p>{r.name}, your place at <strong>{r.eventTitle}</strong> is confirmed.</p>
-      <p>Registration ID<br /><strong className="big">{r.registrationId}</strong></p>
+      <p className="stub">Registration ID<br /><strong className="big">{r.registrationId}</strong></p>
       <p>Ticket: {r.ticketName}<br />{formatDate(r.date)}, {r.startTime}–{r.endTime}<br />{r.venue}</p>
       <button onClick={() => window.print()}>Print / save as PDF</button>
       <p><Link to={`/event/${r.eventSlug}`}>Back to the event page</Link></p>
