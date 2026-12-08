@@ -3,6 +3,10 @@
 Organizations sign up, create events, build a public landing page and registration form
 without code, collect free registrations and manage participants.
 
+## Demo video
+
+[Watch the 4-minute walkthrough](docs/demo.mp4) (captioned, no audio).
+
 ## Tech stack and why
 - **React + Vite + React Router:** the builders are state-heavy screens with live preview.
 - **Node.js + Express:** a small REST API in the same language as the client.
