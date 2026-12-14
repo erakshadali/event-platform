@@ -68,6 +68,7 @@ export default function LandingView({ event, children }) {
         {landing.subheading && <p>{landing.subheading}</p>}
         <p>{formatDate(event.date)} · {event.startTime}–{event.endTime} · {event.mode === 'online' ? 'Online' : event.venue}</p>
         {event.organizerName && <p>Organized by {event.organizerName}</p>}
+        {children && <a className="hero-cta" href="#register">Register now</a>}
       </header>
       <div className="landing-body">
         {landing.highlights?.length > 0 && (

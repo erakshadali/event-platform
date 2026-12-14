@@ -1,19 +1,32 @@
 import { Link } from 'react-router-dom';
 import { Alert, Badge, Empty, Spinner, Stat, formatDate, useFetch } from '../components/ui.jsx';
 
+function EventCard({ event: e }) {
+  const date = new Date(e.date);
+  const filled = e.maxRegistrations ? Math.min(100, Math.round((e.totalRegistered / e.maxRegistrations) * 100)) : 0;
+  return (
+    <Link to={`/events/${e.id}`} className="card event-card">
+      <span className="datebox">
+        <strong>{date.getDate()}</strong>
+        {date.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}
+      </span>
+      <div>
+        <h3>{e.title}</h3>
+        <p className="muted">{e.startTime} <Badge status={e.status} /></p>
+        <div className="seats" aria-hidden="true"><i style={{ width: `${filled}%` }} /></div>
+        <small>{e.totalRegistered} of {e.maxRegistrations} seats filled</small>
+      </div>
+    </Link>
+  );
+}
+
 function EventList({ title, events }) {
   return (
     <section>
       <h2>{title}</h2>
       {events.length === 0 && <Empty>No events here yet.</Empty>}
-      <div className="grid">
-        {events.map((e) => (
-          <Link key={e.id} to={`/events/${e.id}`} className="card">
-            <h3>{e.title}</h3>
-            <p className="muted">{formatDate(e.date)} · {e.startTime}</p>
-            <Badge status={e.status} /> <span>{e.totalRegistered}/{e.maxRegistrations} registered</span>
-          </Link>
-        ))}
+      <div className="grid events">
+        {events.map((e) => <EventCard key={e.id} event={e} />)}
       </div>
     </section>
   );

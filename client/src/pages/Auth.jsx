@@ -27,10 +27,29 @@ function useAuthForm(send) {
   return { org, busy, error, fields, onSubmit };
 }
 
+/** Shared frame for login and registration: what the product does, next to the form. */
+function AuthLayout({ children }) {
+  return (
+    <div className="auth-page">
+      <aside className="auth-side">
+        <span className="brand">EventHub</span>
+        <h2>Publish an event page and fill the seats.</h2>
+        <ol className="steps">
+          <li><strong>Create the event</strong> Date, venue, tickets and seat limit.</li>
+          <li><strong>Design the page and form</strong> Choose the sections and questions, with no code.</li>
+          <li><strong>Track registrations</strong> Search participants and export them to CSV.</li>
+        </ol>
+      </aside>
+      <main className="auth-main">{children}</main>
+    </div>
+  );
+}
+
 export function Login() {
   const f = useAuthForm((fd) => api.post('/auth/login', Object.fromEntries(fd)));
   if (f.org) return <Navigate to="/dashboard" replace />;
   return (
+    <AuthLayout>
     <form className="card auth" onSubmit={f.onSubmit}>
       <h1>Log in</h1>
       <Alert>{f.error}</Alert>
@@ -39,6 +58,7 @@ export function Login() {
       <button className="primary" disabled={f.busy}>{f.busy ? 'Logging in…' : 'Log in'}</button>
       <p>New organization? <Link to="/register">Create an account</Link></p>
     </form>
+    </AuthLayout>
   );
 }
 
@@ -46,6 +66,7 @@ export function Register() {
   const f = useAuthForm((fd) => api.post('/auth/register', fd));
   if (f.org) return <Navigate to="/dashboard" replace />;
   return (
+    <AuthLayout>
     <form className="card auth" onSubmit={f.onSubmit}>
       <h1>Register your organization</h1>
       <Alert>{f.error}</Alert>
@@ -60,5 +81,6 @@ export function Register() {
       <button className="primary" disabled={f.busy}>{f.busy ? 'Creating…' : 'Create account'}</button>
       <p>Already registered? <Link to="/login">Log in</Link></p>
     </form>
+    </AuthLayout>
   );
 }
