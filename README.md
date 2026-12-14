@@ -3,6 +3,9 @@
 Organizations sign up, create events, build a public landing page and registration form
 without code, collect free registrations and manage participants.
 
+**Live demo:** https://eventhub-addon.onrender.com
+(free hosting: the first load can take about a minute. Register your own organization to try it.)
+
 ## Demo video
 
 [Watch the 5-minute walkthrough](docs/demo.mp4) (computer-generated voice with captions).
